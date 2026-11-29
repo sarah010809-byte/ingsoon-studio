@@ -343,7 +343,7 @@ footer h2{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.035em;
 <header class="cover" id="top">
   <div class="top">
     <h1><img src="img/ingsoon-logo.png" alt="ingsoon!"></h1>
-    <nav class="menu"><a href="#works">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
+    <nav class="menu"><a href="#" class="w">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
   </div>
   <h2 class="label">Animation &amp; IP<small>시리즈 · 캐릭터 IP 기획 · 애니메이션 제작 · 3D 모션그래픽</small></h2>
   <nav class="reel">
@@ -399,7 +399,7 @@ footer h2{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.035em;
 <section class="page" id="works">
   <div class="top">
     <a href="#" class="logo"><img src="img/ingsoon-logo.png" alt="ingsoon!"></a>
-    <nav class="menu"><a href="#works">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
+    <nav class="menu"><a href="#" class="w">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
   </div>
   <div class="index">
     <div class="list">
@@ -443,7 +443,7 @@ footer h2{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.035em;
 <section class="page" id="info">
   <div class="top">
     <a href="#" class="logo"><img src="img/ingsoon-logo.png" alt="ingsoon!"></a>
-    <nav class="menu"><a href="#works">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
+    <nav class="menu"><a href="#" class="w">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
   </div>
   <div class="about">
     <p>ingsoon STUDIO는 ing와 soon.<br>지금도, 앞으로도 새로운 것을 만들어가는 이인선의 작업을 담은 공간입니다.</p>
@@ -456,7 +456,7 @@ footer h2{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.035em;
 <section class="page" id="contact">
   <div class="top">
     <a href="#" class="logo"><img src="img/ingsoon-logo.png" alt="ingsoon!"></a>
-    <nav class="menu"><a href="#works">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
+    <nav class="menu"><a href="#" class="w">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
   </div>
   <div class="about contact">
     <p>새로운 이야기를 함께 만들고 싶다면<br>언제든 편하게 연락 주세요.</p>
@@ -468,7 +468,7 @@ footer h2{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.035em;
 <div class="lb" aria-hidden="true"><div class="dim"></div><canvas></canvas><img alt=""><button class="nav pv" aria-label="이전 장">←</button><button class="nav nx" aria-label="다음 장">→</button><p class="count"></p></div>
 <header class="bar">
   <div class="progress"><i></i></div>
-  <a href="#" class="logo"><img src="img/ingsoon-logo.png" alt="ingsoon!"></a><span class="bt"></span><nav class="menu"><a href="#works">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
+  <a href="#" class="logo"><img src="img/ingsoon-logo.png" alt="ingsoon!"></a><span class="bt"></span><nav class="menu"><a href="#" class="w">Works</a><a href="#info">Info</a><a href="#contact">Contact</a></nav><button class="burger" aria-label="메뉴"><i></i><i></i></button>
 </header>
 <button class="arrow prev" aria-label="이전 프로젝트">←</button>
 <button class="arrow next" aria-label="다음 프로젝트">→</button>
@@ -918,12 +918,13 @@ document.querySelectorAll('.facade').forEach(f=>f.onclick=()=>{
   f.replaceWith(d);
 });
 function route(){
-  const full=location.hash.slice(1),h=full.split('/')[0],sub=full.split('/')[1],i=ids.indexOf(h),pg=h==='works'||h==='info'||h==='contact';
+  if(location.hash==='#works')history.replaceState(null,'',location.pathname);
+  const full=location.hash.slice(1),h=full.split('/')[0],sub=full.split('/')[1],i=ids.indexOf(h),pg=h==='info'||h==='contact';
   document.body.classList.toggle('home',i<0&&!pg);
   document.body.classList.toggle('pg',pg);
   document.body.classList.remove('menu-open');
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===h));
-  document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));
+  document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.hash?a.hash==='#'+h:!h));
   works.forEach((w,k)=>w.classList.toggle('active',k===i));
   document.querySelectorAll('.bar .idx a').forEach(a=>a.classList.toggle('on',a.hash==='#'+ids[i]));
   // stop videos left playing in hidden projects
