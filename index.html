@@ -898,7 +898,7 @@ footer h2{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.035em;
   </div>
 </footer>
 <script>
-document.querySelectorAll('.cover .reel a').forEach(a=>{const h=document.querySelector(a.getAttribute('href')+' .intent .ih');if(h)a.querySelector('span').insertAdjacentHTML('afterend','<em>'+h.textContent.replace(/[“”]/g,'')+'</em>')});
+document.querySelectorAll('.cover .reel a').forEach(a=>{const h=document.querySelector(a.getAttribute('href')+' .lead');if(h)a.querySelector('span').insertAdjacentHTML('afterend','<em>'+h.innerHTML.replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'')+'</em>')});
 const ids=['eddie','pink','ocean','sun','nakhwa','muje','beeing','jigu','apple','family'],cat={apple:'Commercial',family:'Commercial',nakhwa:'Exhibition & Interactive',muje:'Exhibition & Interactive',beeing:'Exhibition & Interactive',jigu:'Campaign'};
 const works=ids.map(id=>document.getElementById(id));
 works.forEach((w,i)=>{
